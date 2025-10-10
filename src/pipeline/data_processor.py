@@ -146,12 +146,12 @@ class DataProcessor:
         
         # TODO Find columns to drop based on training data
         ratio = train_df.isnull().mean()
-        drop_cols =ratio[ratio > self.MISSING_THRESHOLD].index.tolist()
+        drop_cols =ratio[ratio > MISSING_THRESHOLD].index.tolist()
 
         if len(drop_cols) > 0:
             # Logging
             with logger.indent():
-                logger.info(f"Dropping {len(drop_cols)} columns with >{threshold*100}% missing data:")
+                logger.info(f"Dropping {len(drop_cols)} columns with >{MISSING_THRESHOLD*100}% missing data:")
                 for col in drop_cols:
                     missing_pct = (train_df[col].isnull().sum() / len(train_df)) * 100
                     logger.info(f"  - {col}: {missing_pct:.1f}% missing")
