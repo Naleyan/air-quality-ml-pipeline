@@ -16,6 +16,10 @@ dependencies = [
     "seaborn~=0.13.2",
     "joblib~=1.5.1",
     "cryptography>=41.0.0",
+    "xgboost>=3.0.5",
+    "lightgbm>=4.6.0",
+    "pytest>=8.4.2",
+    "mlflow>=3.2.0",
 ]
 
 [dependency-groups]

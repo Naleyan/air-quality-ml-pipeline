@@ -1,0 +1,14 @@
+artifact_uri: file:///mnt/c/Users/pc/Documents/IMT/DASCI/Toolkit/air_quality_analysis/mlruns/0/5f01c45db02d4eda9d18cf0745bc789e/artifacts
+end_time: 1760107059245
+entry_point_name: ''
+experiment_id: '0'
+lifecycle_stage: active
+run_id: 5f01c45db02d4eda9d18cf0745bc789e
+run_name: linear_model
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1760107058941
+status: 3
+tags: []
+user_id: pc

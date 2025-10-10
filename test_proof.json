@@ -1,10 +1,10 @@
 {
-  "message": "{\"git_context\":{\"author_email\":\"eva.lansalot@imt-atlantique.net\",\"author_name\":\"e24lansa\",\"commit_hash\":\"7f85dff5c44ad5710576b25592ee56fe3d72e8e9\"},\"test_summary\":{\"execution_time\":29.07,\"passed_tests\":0,\"success_rate\":0.0,\"total_tests\":1},\"timestamp\":\"2025-10-10T15:07:44.121206\",\"version\":\"1.0\"}",
-  "message_hash": "zkFbMY+1SGHR3jhUH5P54h6iF4uuR5NMOiYkEue0bIE=",
+  "message": "{\"git_context\":{\"author_email\":\"eva.lansalot@imt-atlantique.net\",\"author_name\":\"e24lansa\",\"commit_hash\":\"466e0667dfb4aa6cc544b8ae43277038673f32f6\"},\"test_summary\":{\"execution_time\":25.73,\"passed_tests\":1,\"success_rate\":100.0,\"total_tests\":1},\"timestamp\":\"2025-10-10T16:37:41.705760\",\"version\":\"1.0\"}",
+  "message_hash": "zqe762hdDSoxxvfbNSXcUY3fEZOcoIqp1FDl4D05ozo=",
   "test_results": {
     "execution_metadata": {
-      "timestamp": "2025-10-10T15:07:43.931412",
-      "execution_time_seconds": 29.07,
+      "timestamp": "2025-10-10T16:37:41.622038",
+      "execution_time_seconds": 25.73,
       "runner_version": "Enhanced Test Runner v2.0",
       "environment": {
         "python_version": "3.11.13 (main, Sep 18 2025, 19:46:39) [Clang 20.1.4 ]",
@@ -14,28 +14,28 @@
     },
     "test_summary": {
       "total_tests": 1,
-      "passed_tests": 0,
-      "failed_tests": 1,
-      "success_rate": 0.0,
+      "passed_tests": 1,
+      "failed_tests": 0,
+      "success_rate": 100.0,
       "test_modules": [
-        "data_processor"
+        "model_trainer"
       ]
     },
     "detailed_results": {
-      "data_processor": false
+      "model_trainer": true
     },
     "module_breakdown": {
-      "data_processor": {
-        "passed": false,
-        "status": "FAIL"
+      "model_trainer": {
+        "passed": true,
+        "status": "PASS"
       }
     }
   },
   "git_info": {
-    "commit_hash": "7f85dff5c44ad5710576b25592ee56fe3d72e8e9",
+    "commit_hash": "466e0667dfb4aa6cc544b8ae43277038673f32f6",
     "author_name": "e24lansa",
     "author_email": "eva.lansalot@imt-atlantique.net"
   },
-  "timestamp": "2025-10-10T15:07:44.121206",
+  "timestamp": "2025-10-10T16:37:41.705760",
   "signature_placeholder": "INSTRUCTOR_SIGNATURE_REQUIRED"
 }
