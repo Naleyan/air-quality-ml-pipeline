@@ -145,6 +145,8 @@ class DataProcessor:
         logger.substep("Dropping High Missing Columns")
         
         # TODO Find columns to drop based on training data
+        ratio = train_df.isnull().mean()
+        drop_cols =ratio[ratio > self.MISSING_THRESHOLD].index.tolist()
 
         if len(drop_cols) > 0:
             # Logging
@@ -155,10 +157,12 @@ class DataProcessor:
                     logger.info(f"  - {col}: {missing_pct:.1f}% missing")
 
             # TODO Drop from both datasets
-            
+            train = train_df.drop(columns=drop_cols)
+            test = test_df.drop(columns=drop_cols)
         else:
             # TODO Copy original data if no columns to drop in order to maintain consistency with drop logic
-
+            train = train_df.copy()
+            test = test_df.copy()
             # Logging
             logger.success("No columns exceed missing data threshold")
 
