@@ -52,18 +52,23 @@ class FeatureEngineer:
         logger.substep("Extracting Temporal Features")
         
         # TODO Copy the DataFrame into df_features to avoid modifying the original
-        
+        df_features = df.copy()
         # TODO Ensure the date column is datetime type for proper extraction
-
+        df_features[DATE_COL] = pd.to_datetime(df_features[DATE_COL])
         # TODO Extract basic temporal components that affect air quality
-        
+        df_features['year'] = df_features[DATE_COL].dt.year
+        df_features['month'] = df_features[DATE_COL].dt.month
+        df_features['day'] = df_features[DATE_COL].dt.day
+        df_features['dayofweek'] = df_features[DATE_COL].dt.dayofweek
+        df_features['hour'] = df_features[DATE_COL].dt.hour
+
         # Logging
         logger.success("Temporal features extracted")
 
         return df_features
     
     def extract_geographic_features(self, df):
-        """
+        """ 
         Extract geographic features from coordinate data.
         
         Different monitoring locations have unique pollution characteristics
@@ -80,8 +85,13 @@ class FeatureEngineer:
         logger.substep("Extracting Geographic Features")
         
         # TODO Copy the DataFrame into df_features to avoid modifying the original
+        df_features = df.copy()
         
         # TODO Create a unique location identifier by combining coordinates
+        df_features['location'] = (
+            df_features[LATITUDE_COL].round(3).astype(str) + "_" +
+            df_features[LONGITUDE_COL].round(3).astype(str)
+        )
         # This allows the model to learn location-specific patterns
         
         # Logging
@@ -111,15 +121,26 @@ class FeatureEngineer:
         
         # TODO Combine datasets to ensure consistent encoding across train/test
         # This prevents issues where test set has categories not seen in training
+        combined = pd.concat([train_df, test_df], axis=0).reset_index(drop=True)
 
         # TODO Initialize label encoder for consistent categorical-to-numerical conversion
+        le = LabelEncoder()
 
         # TODO Identify categorical columns that need encoding
         # These are high-cardinality categories (many unique values)
+        if categorical_columns is None:
+            categorical_columns = combined.select_dtypes(include=['object', 'category']).columns.tolist()
+
 
         # TODO Apply label encoding: convert each unique category to a unique integer
+        for col in categorical_columns:
+            combined[col] = le.fit_transform(combined[col].astype(str))
+            self.label_encoders[col] = le  # Store encoder for potential inverse transform
 
         # TODO Split back into separate train and test datasets
+        train_encoded = combined.iloc[:len(train_df)].reset_index(drop=True)
+        test_encoded = combined.iloc[len(train_df):].reset_index(drop=True)
+        self.label_encoders = self.label_encoders  # Store encoders in instance variable
         
         # Logging
         logger.success("Categorical encoding completed")
