@@ -93,20 +93,26 @@ class DataProcessor:
         logger.substep("Handling Missing Values")
         
         # TODO Check initial missing values
+        initial_missing_train = train_df.isnull().sum().sum()
+        initial_missing_test = test_df.isnull().sum().sum()
         
         # Logging
         with logger.indent():
             logger.info(f"Initial missing values - Train: {initial_missing_train}, Test: {initial_missing_test}")
         
         # TODO Make copies to avoid modifying originals
-        
+        train = train_df.copy()
+        test = test_df.copy()
+
         # TODO Process both datasets city by city
             # Process training data for this city
-
+        train = self.forward_back_fill(train, train.columns.difference([CITY_COL, DATE_COL]), CITY_COL, DATE_COL)
             # Process test data for this city
-        
+        test = self.forward_back_fill(test, test.columns.difference([CITY_COL, DATE_COL]), CITY_COL, DATE_COL)
+
         # TODO Check remaining missing values
-        
+        final_missing_train = train.isnull().sum().sum()
+        final_missing_test = test.isnull().sum().sum()
         # Logging
         with logger.indent():
             logger.info(f"Remaining missing values - Train: {final_missing_train}, Test: {final_missing_test}")
