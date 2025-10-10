@@ -40,7 +40,8 @@ class DataProcessor:
         logger.substep("Loading Data")
         
         # TODO Load training and test data using DATA_PATH and file names defined in config
-        
+        self.train_data = pd.read_csv(f"{DATA_PATH}/{TRAIN_FILE}")
+        self.test_data = pd.read_csv(f"{DATA_PATH}/{TEST_FILE}")
         
         # Logging
         with logger.indent():
