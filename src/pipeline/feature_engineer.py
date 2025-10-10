@@ -92,6 +92,7 @@ class FeatureEngineer:
             df_features[LATITUDE_COL].round(3).astype(str) + "_" +
             df_features[LONGITUDE_COL].round(3).astype(str)
         )
+
         # This allows the model to learn location-specific patterns
         
         # Logging
@@ -119,31 +120,7 @@ class FeatureEngineer:
         logger = get_logger()
         logger.substep("Encoding Categorical Features")
         
-        # TODO Combine datasets to ensure consistent encoding across train/test
-        # This prevents issues where test set has categories not seen in training
-        combined = pd.concat([train_df, test_df], axis=0).reset_index(drop=True)
 
-        # TODO Initialize label encoder for consistent categorical-to-numerical conversion
-        le = LabelEncoder()
-
-        # TODO Identify categorical columns that need encoding
-        # These are high-cardinality categories (many unique values)
-        if categorical_columns is None:
-            categorical_columns = combined.select_dtypes(include=['object', 'category']).columns.tolist()
-
-
-        # TODO Apply label encoding: convert each unique category to a unique integer
-        for col in categorical_columns:
-            combined[col] = le.fit_transform(combined[col].astype(str))
-            self.label_encoders[col] = le  # Store encoder for potential inverse transform
-
-        # TODO Split back into separate train and test datasets
-        train_encoded = combined.iloc[:len(train_df)].reset_index(drop=True)
-        test_encoded = combined.iloc[len(train_df):].reset_index(drop=True)
-        self.label_encoders = self.label_encoders  # Store encoders in instance variable
-        
-        # Logging
-        logger.success("Categorical encoding completed")
 
         return train_encoded, test_encoded
     
