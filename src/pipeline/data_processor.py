@@ -70,8 +70,11 @@ class DataProcessor:
         logger.info("Forward-Backward Fill")
         
         # TODO Sort by group and date to ensure proper temporal order
+        df = df.sort_values(by=[group_col, date_col])
 
         # TODO Apply forward fill then backward fill for each col within each group
+        for col in cols:
+            df[col] = df.groupby(group_col)[col].transform(lambda x: x.ffill().bfill())
 
         return df
     
