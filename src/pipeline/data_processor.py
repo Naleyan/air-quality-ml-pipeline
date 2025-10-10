@@ -186,8 +186,10 @@ class DataProcessor:
             raise ValueError(f"City column '{CITY_COL}' not found in data")
         
         # TODO Copy the DataFrame to avoid modifying the original
-        
+        df_with_folds = df.copy()
+
         # TODO Create city-based folds using GroupKFold and N_SPLITS configured in utils/config.py
+        gkf = GroupKFold(n_splits=N_SPLITS)
 
         # The 'groups' parameter tells GroupKFold which samples belong to the same group defined in CITY_COL
         for fold, (train_idx, val_idx) in enumerate(gkf.split(df_with_folds, groups=df_with_folds[CITY_COL]), 1):
