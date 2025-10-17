@@ -172,11 +172,23 @@ class FeatureEngineer:
         logger.substep("Feature Selection - SelectKBest")
         
         # TODO Initialize and fit the selector
+        selector_kbest = SelectKBest(score_func=f_regression, k=k)
+        selector_kbest.fit(X, y)
 
         # TODO Get selected feature names and their scores
+        selected_mask = selector_kbest.get_support()
+        selected_features_kbest = X.columns[selected_mask]
+        feature_scores = selector_kbest.scores_[selected_mask]
 
         # TODO Create a summary DataFrame for selected features only
-
+        selected_df = (
+            pd.DataFrame({
+                "Feature": selected_features_kbest,
+                "Score": feature_scores
+            })
+            .sort_values("Score", ascending=False)
+            .reset_index(drop=True)
+        )
         # Logging
         logger.info(f"Top {k} features selected by SelectKBest:", LogLevel.NORMAL)
         if logger.level >= LogLevel.NORMAL:
@@ -204,10 +216,15 @@ class FeatureEngineer:
         logger.substep("Feature Selection - RFE")
         
         # TODO Initialize RFE with LinearRegression as the estimator
-
+        estimator = LinearRegression()
+        selector_rfe = RFE(estimator=estimator, n_features_to_select=rfe_features)
         # TODO Fit RFE and transform features
+        selector_rfe.fit(X, y)
 
         # TODO Get selected features and their rankings
+        selected_mask = selector_rfe.get_support()
+        selected_features_rfe = X.columns[selected_mask]
+        feature_rankings = selector_rfe.ranking_
 
         # Logging
         logger.info(f"Top {rfe_features} features selected by RFE:", LogLevel.NORMAL)
