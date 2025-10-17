@@ -140,7 +140,7 @@ class FeatureEngineer:
         for col in categorical_columns:
             if col == DATE_COL:
                 # Convertir les dates en timestamp numérique
-                combined[col] = pd.to_datetime(combined[col], errors='coerce').view('int64') // 10**9 
+                combined[col] = pd.to_datetime(combined[col], errors='coerce').astype('int64') // 10**9 
             else:
                 le = LabelEncoder()
                 combined[col] = le.fit_transform(combined[col].astype(str))
