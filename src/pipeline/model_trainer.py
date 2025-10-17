@@ -11,10 +11,10 @@ import joblib
 from sklearn.linear_model import LinearRegression, Ridge, Lasso
 
 # TODO Import additional models (Workshop 3)
-from xgboost import XGBRegressor
-from lightgbm import LGBMRegressor
+"""from xgboost import XGBRegressor
+from lightgbm import LGBMRegressor"""
 # TODO Import MLflow (Workshop 4)
-import mlflow
+"""import mlflow"""
 
 from utils.config import MODEL_TYPES, RANDOM_STATE, TARGET_COL, CITY_COL
 from .evaluator import Evaluator
@@ -56,9 +56,11 @@ class ModelTrainer:
             model = LinearRegression(**params)
         # TODO Add XGBoost and LightGBM model creation (Workshop 3)
         elif model_type == 'xgboost':
+            from xgboost import XGBRegressor
             model = XGBRegressor(random_state=RANDOM_STATE, **params)
         elif model_type == 'lightgbm':
-            model = LGBMRegressor(random_state=RANDOM_STATE, **params)
+            from lightgbm import LGBMRegressor
+            model = LGBMRegressor(random_state=RANDOM_STATE, **params)        
         else:
             raise ValueError(f"Unknown model type: {model_type}. Available: {MODEL_TYPES}")
         
@@ -81,9 +83,6 @@ class ModelTrainer:
         logger.substep(f"Training {model_type.title()} Model")
 
         # TODO Add MLflow parameter logging (Workshop 4)
-        with mlflow.start_run(run_name=f"{model_type}_model"):
-            for param, value in model_params.items():
-                mlflow.log_param(param, value)
         
         # TODO Train the model
         model = self.create_model(model_type, **model_params)

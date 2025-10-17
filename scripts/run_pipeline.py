@@ -109,11 +109,17 @@ def run_pipeline(args):
         evaluator = Evaluator()
 
         # TODO Create model for cross-validation
+        cv_model = trainer.create_model(args.model)
 
         # TODO Prepare data X, y, and groups for cross-validation
+        X = train_features[selected_features]
+        y = train_data['pm2_5']
+        groups = train_data['city']
+        cv_results = {}
 
         if not args.optimize:
             with logger.timer("Cross-validation"):
+                pass
                 # TODO Standard cross-validation using Evaluator
         # TODO Add hyperparameter optimization logic (Workshop 3)
 
@@ -216,7 +222,8 @@ def run_pipeline(args):
             'execution_time': execution_time
         }
     # TODO End MLflow run (Workshop 4)
-
+    finally:
+        pass
 
 def parse_arguments():
     """Parse command line arguments."""
@@ -265,6 +272,10 @@ def parse_arguments():
     )
 
     # TODO Add MLflow tracking argument --mlflow (Workshop 4)
+    parser.add_argument(
+        '--mlflow', action='store_true',
+        help='Enable MLflow tracking and model registry integration'
+    )
     
     return parser.parse_args()
 
