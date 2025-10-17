@@ -1,0 +1,14 @@
+artifact_uri: file:///mnt/c/Users/pc/Documents/IMT/DASCI/Toolkit/air_quality_analysis/mlruns/0/c9d9af5ce87b42f9b455b7809561af8b/artifacts
+end_time: 1760692880589
+entry_point_name: ''
+experiment_id: '0'
+lifecycle_stage: active
+run_id: c9d9af5ce87b42f9b455b7809561af8b
+run_name: xgboost_model
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1760692880005
+status: 3
+tags: []
+user_id: pc

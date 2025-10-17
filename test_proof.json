@@ -1,10 +1,10 @@
 {
-  "message": "{\"git_context\":{\"author_email\":\"eva.lansalot@imt-atlantique.net\",\"author_name\":\"e24lansa\",\"commit_hash\":\"466e0667dfb4aa6cc544b8ae43277038673f32f6\"},\"test_summary\":{\"execution_time\":25.73,\"passed_tests\":1,\"success_rate\":100.0,\"total_tests\":1},\"timestamp\":\"2025-10-10T16:37:41.705760\",\"version\":\"1.0\"}",
-  "message_hash": "zqe762hdDSoxxvfbNSXcUY3fEZOcoIqp1FDl4D05ozo=",
+  "message": "{\"git_context\":{\"author_email\":\"eva.lansalot@imt-atlantique.net\",\"author_name\":\"e24lansa\",\"commit_hash\":\"d469b8ec22d79c6cf157db66a26b08b6abf48eee\"},\"test_summary\":{\"execution_time\":29.92,\"passed_tests\":3,\"success_rate\":75.0,\"total_tests\":4},\"timestamp\":\"2025-10-17T14:30:19.135767\",\"version\":\"1.0\"}",
+  "message_hash": "TJaKbykouh4JbADFx6YcpGiEy4e2htye8kX/QRGTTLs=",
   "test_results": {
     "execution_metadata": {
-      "timestamp": "2025-10-10T16:37:41.622038",
-      "execution_time_seconds": 25.73,
+      "timestamp": "2025-10-17T14:30:19.024811",
+      "execution_time_seconds": 29.92,
       "runner_version": "Enhanced Test Runner v2.0",
       "environment": {
         "python_version": "3.11.13 (main, Sep 18 2025, 19:46:39) [Clang 20.1.4 ]",
@@ -13,18 +13,36 @@
       }
     },
     "test_summary": {
-      "total_tests": 1,
-      "passed_tests": 1,
-      "failed_tests": 0,
-      "success_rate": 100.0,
+      "total_tests": 4,
+      "passed_tests": 3,
+      "failed_tests": 1,
+      "success_rate": 75.0,
       "test_modules": [
+        "data_processor",
+        "evaluator",
+        "feature_engineer",
         "model_trainer"
       ]
     },
     "detailed_results": {
+      "data_processor": true,
+      "evaluator": true,
+      "feature_engineer": false,
       "model_trainer": true
     },
     "module_breakdown": {
+      "data_processor": {
+        "passed": true,
+        "status": "PASS"
+      },
+      "evaluator": {
+        "passed": true,
+        "status": "PASS"
+      },
+      "feature_engineer": {
+        "passed": false,
+        "status": "FAIL"
+      },
       "model_trainer": {
         "passed": true,
         "status": "PASS"
@@ -32,10 +50,10 @@
     }
   },
   "git_info": {
-    "commit_hash": "466e0667dfb4aa6cc544b8ae43277038673f32f6",
+    "commit_hash": "d469b8ec22d79c6cf157db66a26b08b6abf48eee",
     "author_name": "e24lansa",
     "author_email": "eva.lansalot@imt-atlantique.net"
   },
-  "timestamp": "2025-10-10T16:37:41.705760",
+  "timestamp": "2025-10-17T14:30:19.135767",
   "signature_placeholder": "INSTRUCTOR_SIGNATURE_REQUIRED"
 }

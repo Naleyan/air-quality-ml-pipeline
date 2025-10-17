@@ -9,10 +9,12 @@ import pandas as pd
 import numpy as np
 from sklearn.model_selection import GroupKFold
 from sklearn.metrics import root_mean_squared_error, mean_absolute_error, r2_score
+from sklearn.model_selection import KFold
 
-# TODO Import GridSearchCV for hyperparameter optimization (Workshop 3)
-
+# TODO Import GridSearchCV for hyperparameter optimization (Workshop 3) 
+"""from sklearn.model_selection import GridSearchCV"""
 # TODO Import MLflow (Workshop 4)
+
 
 from utils.config import N_SPLITS, RANDOM_STATE
 from utils.logger import get_logger, LogLevel
@@ -42,6 +44,9 @@ class Evaluator:
             Dictionary with calculated metrics
         """
         # TODO Calculate comprehensive regression metrics
+        rmse = root_mean_squared_error(y_true, y_pred)
+        mae = mean_absolute_error(y_true, y_pred)
+        r2 = r2_score(y_true, y_pred)
         
         # Create metrics dictionary
         metrics = {
@@ -74,18 +79,32 @@ class Evaluator:
         # TODO Set up GroupKFold cross-validation
         # If groups provided, use GroupKFold with N_SPLITS and RANDOM_STATE
         # Else if no groups provided, use KFold with N_SPLITS, shuffle=True and RANDOM_STATE
+        if groups is not None:
+            gkf = GroupKFold(n_splits=N_SPLITS)
+            splits = gkf.split(X, y, groups)
+        else:
+            kf = KFold(n_splits=N_SPLITS, shuffle=True, random_state=RANDOM_STATE)
+            splits = kf.split(X, y)
         
         fold_results = []
         # TODO Perform cross-validation enumerating folds
+        for fold_num, (train_idx, val_idx) in enumerate(splits):
             # Split data
-            
+            X_train, X_val = X.iloc[train_idx], X.iloc[val_idx]
+            y_train, y_val = y.iloc[train_idx], y.iloc[val_idx]
             # Train model
-            
+            model.fit(X_train, y_train)
             # Predict
+            y_pred = model.predict(X_val)
             
             # Calculate metrics and append to fold_results
-            
+            metrics = self.calculate_metrics(y_val, y_pred)
+            fold_results.append(metrics)
             # Logging
+            if logger.level >= LogLevel.NORMAL:
+                print(f"  Fold {fold_num+1}: RMSE={metrics['rmse']:.3f}, MAE={metrics['mae']:.3f}, R²={metrics['r2']:.3f}")
+                #logger.log_metrics(metrics)
+                
         
         # Aggregate results
         cv_results = {}
@@ -97,16 +116,13 @@ class Evaluator:
         
         # TODO Add MLflow cross-validation metrics logging (Workshop 4)       
             # Log cross-validation results (metrics only - must be numeric)
-            
             # Add additional CV metadata (metrics only - must be numeric)
-            
-            
             # Log strategy as parameter (strings allowed in parameters)
 
         # Logging
         if logger.level >= LogLevel.NORMAL:
             print(f"  Average: RMSE={cv_results['rmse_mean']:.3f}±{cv_results['rmse_std']:.3f}")
-        
+                
         return cv_results
     
     
@@ -131,14 +147,11 @@ class Evaluator:
         logger.info(f"Optimizing hyperparameters for {model.__class__.__name__}...", LogLevel.NORMAL)
         
         # TODO Add hyperparameter optimization with geographic cross-validation (Workshop 3)
+
         # Set up cross-validation strategy
-        
         # Configure GridSearchCV with geographic cross-validation
-        
         # Fit GridSearchCV
-        
         # Extract results (GridSearchCV returns negative RMSE, convert to positive)
-        
         # Logging
         logger.success(f"Best RMSE: {best_score:.3f}")
         if logger.level >= LogLevel.NORMAL:

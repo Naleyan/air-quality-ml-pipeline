@@ -31,6 +31,10 @@ dev = [
     { name = "jupyter" },
     { name = "pytest" },
 ]
+ml = [
+    { name = "scikit-learn" },
+    { name = "xgboost" },
+]
 
 [package.metadata]
 requires-dist = [
@@ -52,6 +56,10 @@ dev = [
     { name = "ipykernel", specifier = "~=6.29.5" },
     { name = "jupyter", specifier = "~=1.1.1" },
     { name = "pytest", specifier = "~=8.4.1" },
+]
+ml = [
+    { name = "scikit-learn", specifier = ">=1.7.2" },
+    { name = "xgboost", specifier = ">=3.0.5" },
 ]
 
 [[package]]
