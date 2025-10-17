@@ -1,11 +1,10 @@
-
 {
-  "message": "{\"git_context\":{\"author_email\":\"nada.aleian@imt-atlantique.net\",\"author_name\":\"Naleyan\",\"commit_hash\":\"7603e0c00bc8f844f8a1cc959d28c97b1b5bb29c\"},\"test_summary\":{\"execution_time\":4.96,\"passed_tests\":1,\"success_rate\":100.0,\"total_tests\":1},\"timestamp\":\"2025-10-17T15:04:06.228036\",\"version\":\"1.0\"}",
-  "message_hash": "+vOAgVTxYpIbDIxqcTAPEvTMM7Yk2CgESbz+Cpxu4Y4=",
+  "message": "{\"git_context\":{\"author_email\":\"nada.aleian@imt-atlantique.net\",\"author_name\":\"Naleyan\",\"commit_hash\":\"3284b2b35fdbdc408e0b9703663ede9f119336ef\"},\"test_summary\":{\"execution_time\":11.16,\"passed_tests\":4,\"success_rate\":100.0,\"total_tests\":4},\"timestamp\":\"2025-10-17T16:22:43.169795\",\"version\":\"1.0\"}",
+  "message_hash": "D0yZw6bsifmFQR6BhRA79CvpvfWFKVgDsPq8cJN2a/U=",
   "test_results": {
     "execution_metadata": {
-      "timestamp": "2025-10-17T15:04:06.217399",
-      "execution_time_seconds": 4.96,
+      "timestamp": "2025-10-17T16:22:43.035906",
+      "execution_time_seconds": 11.16,
       "runner_version": "Enhanced Test Runner v2.0",
       "environment": {
         "python_version": "3.12.6 (tags/v3.12.6:a4a2d2b, Sep  6 2024, 20:11:23) [MSC v.1940 64 bit (AMD64)]",
@@ -14,30 +13,47 @@
       }
     },
     "test_summary": {
-      "total_tests": 1,
-      "passed_tests": 1,
+      "total_tests": 4,
+      "passed_tests": 4,
       "failed_tests": 0,
       "success_rate": 100.0,
       "test_modules": [
-        "feature_engineer"
+        "data_processor",
+        "evaluator",
+        "feature_engineer",
+        "model_trainer"
       ]
     },
     "detailed_results": {
-      "feature_engineer": true
+      "data_processor": true,
+      "evaluator": true,
+      "feature_engineer": true,
+      "model_trainer": true
     },
     "module_breakdown": {
+      "data_processor": {
+        "passed": true,
+        "status": "PASS"
+      },
+      "evaluator": {
+        "passed": true,
+        "status": "PASS"
+      },
       "feature_engineer": {
+        "passed": true,
+        "status": "PASS"
+      },
+      "model_trainer": {
         "passed": true,
         "status": "PASS"
       }
     }
   },
   "git_info": {
-    "commit_hash": "7603e0c00bc8f844f8a1cc959d28c97b1b5bb29c",
+    "commit_hash": "3284b2b35fdbdc408e0b9703663ede9f119336ef",
     "author_name": "Naleyan",
     "author_email": "nada.aleian@imt-atlantique.net"
   },
-  "timestamp": "2025-10-17T15:04:06.228036",
+  "timestamp": "2025-10-17T16:22:43.169795",
   "signature_placeholder": "INSTRUCTOR_SIGNATURE_REQUIRED"
-
 }
