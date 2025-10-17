@@ -27,3 +27,5 @@ data/
 # OS files
 .DS_Store
 Thumbs.db
+test_proof.json
+test_results.json
