@@ -1,3 +1,4 @@
+
 {
   "message": "{\"git_context\":{\"author_email\":\"eva.lansalot@imt-atlantique.net\",\"author_name\":\"e24lansa\",\"commit_hash\":\"3284b2b35fdbdc408e0b9703663ede9f119336ef\"},\"test_summary\":{\"execution_time\":20.34,\"passed_tests\":4,\"success_rate\":100.0,\"total_tests\":4},\"timestamp\":\"2025-10-17T16:24:46.740307\",\"version\":\"1.0\"}",
   "message_hash": "uqxetrcpFnfbGgvVdviYAuaVBXUKfFhSPZArvN2kAGc=",
@@ -56,4 +57,5 @@
   },
   "timestamp": "2025-10-17T16:24:46.740307",
   "signature_placeholder": "INSTRUCTOR_SIGNATURE_REQUIRED"
+
 }
