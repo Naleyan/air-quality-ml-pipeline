@@ -1,32 +1,48 @@
-
 {
   "execution_metadata": {
-    "timestamp": "2025-10-17T15:04:06.217399",
-    "execution_time_seconds": 4.96,
+    "timestamp": "2025-10-17T16:24:46.641665",
+    "execution_time_seconds": 20.34,
     "runner_version": "Enhanced Test Runner v2.0",
     "environment": {
-      "python_version": "3.12.6 (tags/v3.12.6:a4a2d2b, Sep  6 2024, 20:11:23) [MSC v.1940 64 bit (AMD64)]",
-      "platform": "Windows-11-10.0.26100-SP0",
-      "working_directory": "C:\\Users\\Nada\\Documents\\IMT\\A2\\TOOLKIT\\air_quality_analysis"
+      "python_version": "3.11.13 (main, Sep 18 2025, 19:46:39) [Clang 20.1.4 ]",
+      "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+      "working_directory": "/mnt/c/Users/pc/Documents/IMT/DASCI/Toolkit/air_quality_analysis"
     }
   },
   "test_summary": {
-    "total_tests": 1,
-    "passed_tests": 1,
+    "total_tests": 4,
+    "passed_tests": 4,
     "failed_tests": 0,
     "success_rate": 100.0,
     "test_modules": [
-      "feature_engineer"
+      "data_processor",
+      "evaluator",
+      "feature_engineer",
+      "model_trainer"
     ]
   },
   "detailed_results": {
-    "feature_engineer": true
+    "data_processor": true,
+    "evaluator": true,
+    "feature_engineer": true,
+    "model_trainer": true
   },
   "module_breakdown": {
+    "data_processor": {
+      "passed": true,
+      "status": "PASS"
+    },
+    "evaluator": {
+      "passed": true,
+      "status": "PASS"
+    },
     "feature_engineer": {
+      "passed": true,
+      "status": "PASS"
+    },
+    "model_trainer": {
       "passed": true,
       "status": "PASS"
     }
   }
-
 }
