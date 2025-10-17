@@ -1,15 +1,15 @@
 {
-  "message": "{\"git_context\":{\"author_email\":\"eva.lansalot@imt-atlantique.net\",\"author_name\":\"e24lansa\",\"commit_hash\":\"466e0667dfb4aa6cc544b8ae43277038673f32f6\"},\"test_summary\":{\"execution_time\":25.73,\"passed_tests\":1,\"success_rate\":100.0,\"total_tests\":1},\"timestamp\":\"2025-10-10T16:37:41.705760\",\"version\":\"1.0\"}",
-  "message_hash": "zqe762hdDSoxxvfbNSXcUY3fEZOcoIqp1FDl4D05ozo=",
+  "message": "{\"git_context\":{\"author_email\":\"nada.aleian@imt-atlantique.net\",\"author_name\":\"Naleyan\",\"commit_hash\":\"7603e0c00bc8f844f8a1cc959d28c97b1b5bb29c\"},\"test_summary\":{\"execution_time\":4.96,\"passed_tests\":1,\"success_rate\":100.0,\"total_tests\":1},\"timestamp\":\"2025-10-17T15:04:06.228036\",\"version\":\"1.0\"}",
+  "message_hash": "+vOAgVTxYpIbDIxqcTAPEvTMM7Yk2CgESbz+Cpxu4Y4=",
   "test_results": {
     "execution_metadata": {
-      "timestamp": "2025-10-10T16:37:41.622038",
-      "execution_time_seconds": 25.73,
+      "timestamp": "2025-10-17T15:04:06.217399",
+      "execution_time_seconds": 4.96,
       "runner_version": "Enhanced Test Runner v2.0",
       "environment": {
-        "python_version": "3.11.13 (main, Sep 18 2025, 19:46:39) [Clang 20.1.4 ]",
-        "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
-        "working_directory": "/mnt/c/Users/pc/Documents/IMT/DASCI/Toolkit/air_quality_analysis"
+        "python_version": "3.12.6 (tags/v3.12.6:a4a2d2b, Sep  6 2024, 20:11:23) [MSC v.1940 64 bit (AMD64)]",
+        "platform": "Windows-11-10.0.26100-SP0",
+        "working_directory": "C:\\Users\\Nada\\Documents\\IMT\\A2\\TOOLKIT\\air_quality_analysis"
       }
     },
     "test_summary": {
@@ -18,24 +18,24 @@
       "failed_tests": 0,
       "success_rate": 100.0,
       "test_modules": [
-        "model_trainer"
+        "feature_engineer"
       ]
     },
     "detailed_results": {
-      "model_trainer": true
+      "feature_engineer": true
     },
     "module_breakdown": {
-      "model_trainer": {
+      "feature_engineer": {
         "passed": true,
         "status": "PASS"
       }
     }
   },
   "git_info": {
-    "commit_hash": "466e0667dfb4aa6cc544b8ae43277038673f32f6",
-    "author_name": "e24lansa",
-    "author_email": "eva.lansalot@imt-atlantique.net"
+    "commit_hash": "7603e0c00bc8f844f8a1cc959d28c97b1b5bb29c",
+    "author_name": "Naleyan",
+    "author_email": "nada.aleian@imt-atlantique.net"
   },
-  "timestamp": "2025-10-10T16:37:41.705760",
+  "timestamp": "2025-10-17T15:04:06.228036",
   "signature_placeholder": "INSTRUCTOR_SIGNATURE_REQUIRED"
 }

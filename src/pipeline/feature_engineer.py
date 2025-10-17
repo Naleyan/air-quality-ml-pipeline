@@ -61,6 +61,10 @@ class FeatureEngineer:
         df_features['day'] = df_features[DATE_COL].dt.day
         df_features['dayofweek'] = df_features[DATE_COL].dt.dayofweek
         df_features['hour'] = df_features[DATE_COL].dt.hour
+        df_features['quarter'] = df_features[DATE_COL].dt.quarter
+        df_features['week'] = df_features[DATE_COL].dt.isocalendar().week
+
+
 
         # Logging
         logger.success("Temporal features extracted")
@@ -120,7 +124,7 @@ class FeatureEngineer:
         logger = get_logger()
         logger.substep("Encoding Categorical Features")
         
-                # TODO Combine datasets to ensure consistent encoding across train/test
+        # TODO Combine datasets to ensure consistent encoding across train/test
         # This prevents issues where test set has categories not seen in training
         combined = pd.concat([train_df, test_df], axis=0).reset_index(drop=True)
         
@@ -128,19 +132,24 @@ class FeatureEngineer:
         # TODO Initialize label encoder for consistent categorical-to-numerical conversion
         if categorical_columns is None:
             categorical_columns = combined.select_dtypes(include=["object", "category"]).columns.tolist()
-            logger.info(f"Auto-detected categorical columns: {categorical_columns}", LogLevel.NORMAL)
         
+        if DATE_COL in combined.columns and DATE_COL not in categorical_columns:
+            categorical_columns.append(DATE_COL)
+
         for col in categorical_columns:
-            le = LabelEncoder()
-            combined[col] = le.fit_transform(combined[col].astype(str))
-            self.label_encoders[col] = le
+            if col == DATE_COL:
+                # Convertir les dates en timestamp numérique
+                combined[col] = pd.to_datetime(combined[col], errors='coerce').view('int64') // 10**9 
+            else:
+                le = LabelEncoder()
+                combined[col] = le.fit_transform(combined[col].astype(str))
+                self.label_encoders[col] = le
 
 
         # TODO Identify categorical columns that need encoding
         # These are high-cardinality categories (many unique values)
         high_card_cols = [col for col in categorical_columns if combined[col].nunique() > 10]
-        logger.info(f"High-cardinality categorical columns: {high_card_cols}", LogLevel.NORMAL)
-        
+
 
         # TODO Apply label encoding: convert each unique category to a unique integer
         # Split back into train and test sets
