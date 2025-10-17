@@ -120,7 +120,39 @@ class FeatureEngineer:
         logger = get_logger()
         logger.substep("Encoding Categorical Features")
         
+                # TODO Combine datasets to ensure consistent encoding across train/test
+        # This prevents issues where test set has categories not seen in training
+        combined = pd.concat([train_df, test_df], axis=0).reset_index(drop=True)
+        
 
+        # TODO Initialize label encoder for consistent categorical-to-numerical conversion
+        if categorical_columns is None:
+            categorical_columns = combined.select_dtypes(include=["object", "category"]).columns.tolist()
+            logger.info(f"Auto-detected categorical columns: {categorical_columns}", LogLevel.NORMAL)
+        
+        for col in categorical_columns:
+            le = LabelEncoder()
+            combined[col] = le.fit_transform(combined[col].astype(str))
+            self.label_encoders[col] = le
+
+
+        # TODO Identify categorical columns that need encoding
+        # These are high-cardinality categories (many unique values)
+        high_card_cols = [col for col in categorical_columns if combined[col].nunique() > 10]
+        logger.info(f"High-cardinality categorical columns: {high_card_cols}", LogLevel.NORMAL)
+        
+
+        # TODO Apply label encoding: convert each unique category to a unique integer
+        # Split back into train and test sets
+        # (déjà fait ci-dessus avec fit_transform, donc rien d’autre à faire ici)
+        
+
+        # TODO Split back into separate train and test datasets
+        train_encoded = combined.iloc[:len(train_df)].reset_index(drop=True)
+        test_encoded = combined.iloc[len(train_df):].reset_index(drop=True)
+
+        # Logging
+        logger.success("Categorical encoding completed")
 
         return train_encoded, test_encoded
     
