@@ -113,7 +113,7 @@ def run_pipeline(args):
 
         # TODO Prepare data X, y, and groups for cross-validation
         X = train_features[selected_features]
-        y = train_data['target']
+        y = train_data['pm2_5']
         groups = train_data['city']
         cv_results = {}
 
@@ -272,6 +272,10 @@ def parse_arguments():
     )
 
     # TODO Add MLflow tracking argument --mlflow (Workshop 4)
+    parser.add_argument(
+        '--mlflow', action='store_true',
+        help='Enable MLflow tracking and model registry integration'
+    )
     
     return parser.parse_args()
 
