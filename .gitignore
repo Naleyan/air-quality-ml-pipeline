@@ -29,3 +29,7 @@ data/
 Thumbs.db
 test_proof.json
 test_results.json
+
+# Fichiers de tests temporaires
+test_proof.json
+test_results.json
