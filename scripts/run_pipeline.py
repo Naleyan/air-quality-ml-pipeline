@@ -121,6 +121,16 @@ def run_pipeline(args):
             with logger.timer("Cross-validation"):
                 pass
                 # TODO Standard cross-validation using Evaluator
+                cv_results = evaluator.cross_validate_model(
+                    model=cv_model,
+                    X=X,
+                    y=y,
+                    groups=groups
+                )
+        else:
+            with logger.timer("Hyperparameter optimization with cross-validation"):
+                pass
+
         # TODO Add hyperparameter optimization logic (Workshop 3)
 
             # Get parameter grid for the model
@@ -276,6 +286,7 @@ def parse_arguments():
         '--mlflow', action='store_true',
         help='Enable MLflow tracking and model registry integration'
     )
+    
     
     return parser.parse_args()
 
