@@ -177,13 +177,12 @@ class Evaluator:
             verbose=1
         )
 
-        logger.info("Fitting GridSearchCV...")
         grid_search.fit(X, y, groups=groups)
 
-        # Récupération des meilleurs résultats
+        # Récupération des meilleurs résultats 
         best_model = grid_search.best_estimator_
         best_params = grid_search.best_params_
-        best_score = -grid_search.best_score_  # RMSE positif
+        best_score = -grid_search.best_score_  # car on veut un RMSE positif
 
         logger.info(f"Best RMSE: {best_score:.4f}")
         logger.info(f"Best parameters: {best_params}")
