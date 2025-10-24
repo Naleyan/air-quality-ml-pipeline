@@ -11,8 +11,8 @@ import joblib
 from sklearn.linear_model import LinearRegression, Ridge, Lasso
 
 # TODO Import additional models (Workshop 3)
-"""from xgboost import XGBRegressor
-from lightgbm import LGBMRegressor"""
+from xgboost import XGBRegressor
+from lightgbm import LGBMRegressor
 # TODO Import MLflow (Workshop 4)
 """import mlflow"""
 
@@ -49,22 +49,27 @@ class ModelTrainer:
             Initialized model instance
         """
         if model_type not in MODEL_TYPES:
-            raise ValueError(f"Unknown model type: {model_type}. Available: {MODEL_TYPES}")
-        
-        # Create model instance based on model_type
+            raise ValueError(f"Unsupported model type: {model_type}. Available types: {MODEL_TYPES}")
         if model_type == 'linear':
-            model = LinearRegression(**params)
-        # TODO Add XGBoost and LightGBM model creation (Workshop 3)
+            return LinearRegression(**params)
         elif model_type == 'xgboost':
-            from xgboost import XGBRegressor
-            model = XGBRegressor(random_state=RANDOM_STATE, **params)
+            try: 
+                from xgboost import XGBRegressor
+            except ImportError:
+                raise ImportError("XGBoost is not installed. Install it using: uv add --group ml xgboost")
+            default_params = {'objective': 'reg:squarederror', 'random_state': RANDOM_STATE, 'n_estimators': 200, 'learning_rate': 0.1, "max_depth": 6}
+            default_params.update(params)
+            return XGBRegressor(**default_params)
         elif model_type == 'lightgbm':
-            from lightgbm import LGBMRegressor
-            model = LGBMRegressor(random_state=RANDOM_STATE, **params)        
-        else:
-            raise ValueError(f"Unknown model type: {model_type}. Available: {MODEL_TYPES}")
+            try:
+                from lightgbm import LGBMRegressor
+            except ImportError:
+                raise ImportError("LightGBM is not installed. Install it using: uv add --group ml lightgbm")
+            default_params = {'objective': 'regression', 'random_state': RANDOM_STATE, 'n_estimators': 200, 'learning_rate': 0.1, "max_depth": 31}
+            default_params.update(params)
+            return LGBMRegressor(**default_params)
         
-        return model
+        return ValueError(f"Unsupported model type: {model_type}")
     
     def train_single_model(self, X, y, model_type='linear', **model_params):
         """
