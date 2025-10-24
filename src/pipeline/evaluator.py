@@ -7,8 +7,8 @@ For detailed evaluation with visualizations, see utils.evaluation_utils.
 
 import pandas as pd
 import numpy as np
-from sklearn.model_selection import GroupKFold
-from sklearn.metrics import root_mean_squared_error, mean_absolute_error, r2_score
+from sklearn.model_selection import GroupKFold, KFold, GridSearchCV
+from sklearn.metrics import root_mean_squared_error, mean_absolute_error, r2_score, make_scorer, mean_squared_error
 from sklearn.model_selection import KFold
 
 # TODO Import GridSearchCV for hyperparameter optimization (Workshop 3) 
@@ -153,6 +153,41 @@ class Evaluator:
         # Fit GridSearchCV
         # Extract results (GridSearchCV returns negative RMSE, convert to positive)
         # Logging
+
+        # RMSE scorer (sklearn returns negative RMSE by convention)
+        rmse_scorer = make_scorer(
+        lambda y_true, y_pred: np.sqrt(mean_squared_error(y_true, y_pred)),
+        greater_is_better=False
+        )
+
+        if groups is not None:
+            logger.info("Using GroupKFold for geographic CV")
+            cv_strategy = GroupKFold(n_splits=4)
+        else:
+            logger.info("Using KFold CV (no groups provided)")
+            cv_strategy = KFold(n_splits=4, shuffle=True, random_state=42)
+
+        # GridSearchCV
+        grid_search = GridSearchCV(
+            estimator=model,
+            param_grid=param_grid,
+            scoring=rmse_scorer,
+            cv=cv_strategy,
+            n_jobs=-1,
+            verbose=1
+        )
+
+        logger.info("Fitting GridSearchCV...")
+        grid_search.fit(X, y, groups=groups)
+
+        # Récupération des meilleurs résultats
+        best_model = grid_search.best_estimator_
+        best_params = grid_search.best_params_
+        best_score = -grid_search.best_score_  # RMSE positif
+
+        logger.info(f"Best RMSE: {best_score:.4f}")
+        logger.info(f"Best parameters: {best_params}")
+
         logger.success(f"Best RMSE: {best_score:.3f}")
         if logger.level >= LogLevel.NORMAL:
             print(f"  Best parameters: {best_params}")
