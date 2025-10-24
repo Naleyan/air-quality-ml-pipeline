@@ -11,8 +11,8 @@ import joblib
 from sklearn.linear_model import LinearRegression, Ridge, Lasso
 
 # TODO Import additional models (Workshop 3)
-"""from xgboost import XGBRegressor
-from lightgbm import LGBMRegressor"""
+from xgboost import XGBRegressor
+from lightgbm import LGBMRegressor
 # TODO Import MLflow (Workshop 4)
 """import mlflow"""
 
@@ -49,6 +49,7 @@ class ModelTrainer:
             Initialized model instance
         """
         if model_type not in MODEL_TYPES:
+
             raise ValueError(f"Unsupported model type: {model_type}. Available: {MODEL_TYPES}")
         
         if model_type == "linear":
@@ -73,6 +74,7 @@ class ModelTrainer:
         
         else:
             raise ValueError(f"Unsupported model type: {model_type}")
+
     
     def train_single_model(self, X, y, model_type='linear', **model_params):
         """
