@@ -49,22 +49,30 @@ class ModelTrainer:
             Initialized model instance
         """
         if model_type not in MODEL_TYPES:
-            raise ValueError(f"Unknown model type: {model_type}. Available: {MODEL_TYPES}")
+            raise ValueError(f"Unsupported model type: {model_type}. Available: {MODEL_TYPES}")
         
-        # Create model instance based on model_type
-        if model_type == 'linear':
-            model = LinearRegression(**params)
-        # TODO Add XGBoost and LightGBM model creation (Workshop 3)
-        elif model_type == 'xgboost':
-            from xgboost import XGBRegressor
-            model = XGBRegressor(random_state=RANDOM_STATE, **params)
-        elif model_type == 'lightgbm':
-            from lightgbm import LGBMRegressor
-            model = LGBMRegressor(random_state=RANDOM_STATE, **params)        
+        if model_type == "linear":
+            return LinearRegression(**params)
+        
+        elif model_type == "xgboost":
+            try:
+                from xgboost import XGBRegressor
+            except ImportError:
+                raise ImportError("XGBoost is not installed. Install it using uv add --group ml xgboost")
+            default_params = {'objective': 'reg:squarederror', 'random_state': RANDOM_STATE}
+            default_params.update(params)
+            return XGBRegressor(**default_params)
+        elif model_type == "lightgbm":
+            try:
+                from lightgbm import LGBMRegressor
+            except ImportError:
+                raise ImportError("LightGBM is not installed. Install it using uv add --group ml lightgbm")
+            default_params = {'objective': 'regression', 'verbose': -1, 'random_state': RANDOM_STATE}
+            default_params.update(params)
+            return LGBMRegressor(**default_params)
+        
         else:
-            raise ValueError(f"Unknown model type: {model_type}. Available: {MODEL_TYPES}")
-        
-        return model
+            raise ValueError(f"Unsupported model type: {model_type}")
     
     def train_single_model(self, X, y, model_type='linear', **model_params):
         """
