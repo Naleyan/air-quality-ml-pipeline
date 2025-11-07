@@ -16,6 +16,7 @@ from sklearn.model_selection import KFold
 # TODO Import GridSearchCV for hyperparameter optimization (Workshop 3) 
 """from sklearn.model_selection import GridSearchCV"""
 # TODO Import MLflow (Workshop 4)
+import mlflow
 
 
 from utils.config import N_SPLITS, RANDOM_STATE
@@ -84,9 +85,11 @@ class Evaluator:
         if groups is not None:
             gkf = GroupKFold(n_splits=N_SPLITS)
             splits = gkf.split(X, y, groups)
+            cv_strategy = 'GroupKFold'
         else:
             kf = KFold(n_splits=N_SPLITS, shuffle=True, random_state=RANDOM_STATE)
             splits = kf.split(X, y)
+            cv_strategy = 'KFold'
         
         fold_results = []
         # TODO Perform cross-validation enumerating folds
@@ -116,11 +119,22 @@ class Evaluator:
             cv_results[f'{metric}_mean'] = np.mean(values)
             cv_results[f'{metric}_std'] = np.std(values)
         
-        # TODO Add MLflow cross-validation metrics logging (Workshop 4)       
             # Log cross-validation results (metrics only - must be numeric)
             # Add additional CV metadata (metrics only - must be numeric)
             # Log strategy as parameter (strings allowed in parameters)
-
+        if mlflow.active_run():
+            # Log numeric metrics only
+            cv_metrics = {f'cv_{k}': v for k, v in cv_results.items()}  # Prefix metrics with 'cv_'
+            mlflow.log_metrics(cv_metrics)
+            
+            # Log CV metadata as parameters
+            mlflow.log_params({
+                'cv_strategy': cv_strategy,# KFold ou GroupKFold
+                'n_splits': N_SPLITS,
+                'n_samples': X.shape[0],
+                'n_features': X.shape[1]
+            })
+            
         # Logging
         if logger.level >= LogLevel.NORMAL:
             print(f"  Average: RMSE={cv_results['rmse_mean']:.3f}±{cv_results['rmse_std']:.3f}")
