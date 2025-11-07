@@ -25,6 +25,7 @@ from utils.logger import get_logger, set_log_level, log_level_from_string, LogLe
 from utils.utils import format_time_elapsed
 
 # TODO Import parameter grids for optimization (Workshop 3)
+from utils.config import DEFAULT_PARAM_GRIDS
 
 # TODO Import MLflow (Workshop 4)
 
@@ -134,21 +135,48 @@ def run_pipeline(args):
         # TODO Add hyperparameter optimization logic (Workshop 3)
 
             # Get parameter grid for the model
+            param_grid = DEFAULT_PARAM_GRIDS.get(args.model, {})
             # If no grid is defined, use default parameters
-            # If grid is defined, perform optimization        
+            if not param_grid:
+                logger.warning(f"No parameter grid defined for model {args.model}. Running standard cross-validation.")
+                cv_results = evaluator.cross_validate_model(
+                    model=cv_model,
+                    X=X,
+                    y=y,
+                    groups=groups
+                )
+            else:
+            # If grid is defined, perform optimization    
+                try:    
                 # Perform hyperparameter optimization
-
+                    best_model, best_params, best_score = evaluator.hyperparameter_optimization_cv(
+                        model=cv_model,
+                        param_grid=param_grid,
+                        X=X,
+                        y=y,
+                        groups=groups
+                    )
+                    cv_results = {"rmse_mean": best_score, "rmse_std": 0.0, "best_params": best_params}
                     # Add MLflow hyperparameter optimization logging (Workshop 4)
-
+                    if args.mlflow:
+                        import mlflow
+                        mlflow.log_params({f"optimized_{k}": v for k, v in best_params.items()})
                     # Use optimized model for final evaluation
-
+                    cv_model = best_model
                     # Quick evaluation to get full cv_results format
-
+                except Exception as e:
+                    logger.error(f"Optimization failed: {e}. Running standard cross-validation.")
+                    cv_results = evaluator.cross_validate_model(
+                        model=cv_model,
+                        X=X,
+                        y=y,
+                        groups=groups
+                    )
         # Extract results for compatibility
-        mean_rmse = cv_results['rmse_mean']
-        std_rmse = cv_results['rmse_std']
-        mean_r2 = cv_results['r2_mean']
-        std_r2 = cv_results['r2_std']
+        mean_rmse = cv_results.get('rmse_mean',np.nan)
+        std_rmse = cv_results.get('rmse_std',np.nan)
+        mean_r2 = cv_results.get('r2_mean',np.nan)
+        std_r2 = cv_results.get('r2_std',np.nan)
 
         # TODO Add MLflow model and results logging (Workshop 4)
             # Log cross-validation results
