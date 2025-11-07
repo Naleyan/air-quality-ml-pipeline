@@ -146,6 +146,8 @@ class Evaluator:
         logger = get_logger()
         logger.info(f"Optimizing hyperparameters for {model.__class__.__name__}...", LogLevel.NORMAL)
         
+
+        
         # TODO Add hyperparameter optimization with geographic cross-validation (Workshop 3)
 
         # Set up cross-validation strategy
@@ -192,4 +194,4 @@ class Evaluator:
             print(f"  Best parameters: {best_params}")
         
         return best_model, best_params, best_score
-
+    
