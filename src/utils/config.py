@@ -108,3 +108,11 @@ METRICS = ["rmse", "mae", "r2", "mape"]
 def get_data_file_path(filename):
     """Get full path to a data file."""
     return DATA_PATH / filename
+
+
+# =============================================================================
+# MLFLOW CONFIGURATION
+# =============================================================================
+
+MLFLOW_EXPERIMENT_NAME = "air_quality_ml"
+MLFLOW_TRACKING_URI = "../../mlruns"
