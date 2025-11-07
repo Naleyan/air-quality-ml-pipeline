@@ -58,27 +58,28 @@ N_FEATURES_RFE = 15
 # =============================================================================
 
 # Available model types
-MODEL_TYPES = ["linear"]
+#MODEL_TYPES = ["linear"]
 
 # TODO Add XGBoost and LightGBM support (Workshop 3)
+
 # Available model types
 MODEL_TYPES = ["linear", "xgboost", "lightgbm"]
 
 # Default hyperparameter grids for optimization
 DEFAULT_PARAM_GRIDS = {
     "xgboost": {
-        'n_estimators': [100],
+        'n_estimators': [100, 200],
         'max_depth': [3, 5, 7],
         'learning_rate': [0.01, 0.1, 0.2],
-        'subsample': [0.7, 1.0],
-        'colsample_bytree': [0.7, 1.0]
+        'subsample': [0.8, 1.0],
+        'colsample_bytree': [0.8, 1.0]
     },
     "lightgbm": {
-        'n_estimators': [100],
+        'n_estimators': [100, 200],
         'max_depth': [3, 5, 7],
         'learning_rate': [0.01, 0.1, 0.2],
-        'subsample': [0.7, 1.0],
-        'colsample_bytree': [0.7, 1.0]
+        'subsample': [0.8, 1.0],
+        'colsample_bytree': [0.8, 1.0]
     }
 }
 # TODO_END
