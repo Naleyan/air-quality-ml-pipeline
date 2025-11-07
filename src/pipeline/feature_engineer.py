@@ -17,8 +17,7 @@ from utils.config import (
     DATE_COL, LATITUDE_COL, LONGITUDE_COL, TARGET_COL
 )
 from utils.logger import get_logger, LogLevel
-
-# TODO Import MLflow (Workshop 4)
+import mlflow
 
 class FeatureEngineer:
     """
@@ -340,6 +339,15 @@ class FeatureEngineer:
 
         # TODO Add MLflow feature selection logging (Workshop 4)       
             # Log feature selection parameters
+
+        if mlflow.active_run():
+            mlflow.log_params({
+                'feature_selection_method': method,
+                'total_features': X.shape[1],
+                'num_features_to_select': n_features,
+                'target_column': TARGET_COL
+            })
+
         
         if method == 'selectkbest':
             return self.select_features_selectkbest(X, y, n_features)
