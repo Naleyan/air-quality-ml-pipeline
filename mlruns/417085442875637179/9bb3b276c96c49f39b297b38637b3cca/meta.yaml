@@ -1,0 +1,14 @@
+artifact_uri: file:///C:/Users/Nada/Documents/IMT/A2/TOOLKIT/air_quality_analysis/mlruns/417085442875637179/9bb3b276c96c49f39b297b38637b3cca/artifacts
+end_time: 1763117840351
+entry_point_name: ''
+experiment_id: '417085442875637179'
+lifecycle_stage: active
+run_id: 9bb3b276c96c49f39b297b38637b3cca
+run_name: abundant-mink-620
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1763117805577
+status: 3
+tags: []
+user_id: Nada

@@ -1,0 +1,14 @@
+artifact_uri: file:///C:/Users/Nada/Documents/IMT/A2/TOOLKIT/air_quality_analysis/mlruns/417085442875637179/1e324dbe2a2448c3a71e17cd7c8c0d0c/artifacts
+end_time: 1763117586418
+entry_point_name: ''
+experiment_id: '417085442875637179'
+lifecycle_stage: active
+run_id: 1e324dbe2a2448c3a71e17cd7c8c0d0c
+run_name: whimsical-gnu-805
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1763117563864
+status: 3
+tags: []
+user_id: Nada

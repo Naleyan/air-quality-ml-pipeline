@@ -80,6 +80,10 @@ DEFAULT_PARAM_GRIDS = {
         'learning_rate': [0.01, 0.1, 0.2],
         'subsample': [0.8, 1.0],
         'colsample_bytree': [0.8, 1.0]
+    },
+    "linear": {
+        "fit_intercept": [True, False],
+        "positive": [False, True],
     }
 }
 # TODO_END
@@ -108,3 +112,11 @@ METRICS = ["rmse", "mae", "r2", "mape"]
 def get_data_file_path(filename):
     """Get full path to a data file."""
     return DATA_PATH / filename
+
+
+# =============================================================================
+# MLFLOW CONFIGURATION
+# =============================================================================
+
+MLFLOW_EXPERIMENT_NAME = "air_quality_ml"
+MLFLOW_TRACKING_URI = "../../mlruns"

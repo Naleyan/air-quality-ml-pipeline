@@ -1,0 +1,14 @@
+artifact_uri: file:///C:/Users/Nada/Documents/IMT/A2/TOOLKIT/air_quality_analysis/mlruns/417085442875637179/91c0b7e768f945d8b496cb110852d790/artifacts
+end_time: 1763078617814
+entry_point_name: ''
+experiment_id: '417085442875637179'
+lifecycle_stage: active
+run_id: 91c0b7e768f945d8b496cb110852d790
+run_name: xgboost_features15_opt
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1763078613840
+status: 3
+tags: []
+user_id: Nada

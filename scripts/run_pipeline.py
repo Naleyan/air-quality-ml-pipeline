@@ -27,7 +27,9 @@ from utils.utils import format_time_elapsed
 # TODO Import parameter grids for optimization (Workshop 3)
 from utils.config import DEFAULT_PARAM_GRIDS
 
-# TODO Import MLflow (Workshop 4)
+import mlflow
+import mlflow.sklearn
+from mlflow.models.signature import infer_signature
 
 
 def run_pipeline(args):
@@ -39,19 +41,29 @@ def run_pipeline(args):
 
     # TODO Add MLflow setup and run start (Workshop 4)
         # Configuration MLflow simple
-        
-        # Create descriptive run name
-        
-        
+    if args.mlflow:
+        mlflow.set_experiment("air-quality-pipeline")
+        run_name = f"{args.model}_features{args.n_features}_{'opt' if args.optimize else 'noopt'}"
         # Set tags for Dataset and Model columns in MLflow UI
-            # Dataset tags (for Dataset column)
-            
-            # Model tags (for Model column)
-            
-            # Pipeline tags
-        
-        # Log pipeline configuration parameters
-    
+                # Dataset tags (for Dataset column)
+        mlflow.set_tag("dataset.name", "air_quality_dataset")
+        mlflow.set_tag("dataset.version", "v1")
+                # Model tags (for Model column)
+        mlflow.set_tag("model.type", args.model)
+        mlflow.set_tag("model.selection_method", args.method)
+        mlflow.set_tag("model.n_features", args.n_features)
+                # Pipeline tags
+        mlflow.set_tag("pipeline.stage", "training")
+        mlflow.set_tag("pipeline.optimize", "enabled" if args.optimize else "disabled")      
+            # Log pipeline configuration parameters
+        mlflow.log_params({
+            "model": args.model,
+            "n_features": args.n_features,
+            "selection_method": args.method,
+            "optimize": args.optimize
+        })
+
+
     try:
         # Pipeline header with configuration
         logger.header("AIR QUALITY ML PIPELINE")
@@ -76,8 +88,15 @@ def run_pipeline(args):
 
         # TODO Add MLflow dataset logging (Workshop 4)
             # Log dataset inline (no separate function)
-            
-            # Log dataset metrics
+        if args.mlflow and mlflow.active_run():
+            mlflow.log_param("train_rows", len(train_data))
+            mlflow.log_param("test_rows", len(test_data))
+            mlflow.log_param("n_features_total", train_data.shape[1])
+                # Log dataset metrics
+        mlflow.log_metrics({
+            "train_samples": len(train_data),
+            "test_samples": len(test_data),
+        })
 
         # Step 2: Feature Engineering
         logger.step("Feature Engineering", 2)
@@ -135,43 +154,53 @@ def run_pipeline(args):
         # TODO Add hyperparameter optimization logic (Workshop 3)
 
             # Get parameter grid for the model
-            param_grid = DEFAULT_PARAM_GRIDS.get(args.model, {})
+        param_grid = DEFAULT_PARAM_GRIDS.get(args.model, {})
             # If no grid is defined, use default parameters
-            if not param_grid:
-                logger.warning(f"No parameter grid defined for model {args.model}. Running standard cross-validation.")
+        if not param_grid:
+            logger.warning(f"No parameter grid defined for model {args.model}. Running standard cross-validation.")
+            cv_results = evaluator.cross_validate_model(
+                model=cv_model,
+                X=X,
+                y=y,
+                groups=groups
+            )
+
+        else:
+                # If grid is defined, perform optimization        
+                # Perform hyperparameter optimization
+            try:
+                best_model, best_params, best_score = evaluator.hyperparameter_optimization_cv(
+                    model=cv_model,
+                    param_grid=param_grid,
+                    X=X,
+                    y=y,
+                    groups=groups
+                )
+
+                    # Add MLflow hyperparameter optimization logging (Workshop 4)
+                if args.mlflow:
+                    mlflow.log_params({f"optimized_{k}": v for k, v in best_params.items()})
+                    mlflow.log_metric("best_cv_rmse", best_score)    
+
+                    # Use optimized model for final evaluation
+                cv_model = best_model
+                    # Quick evaluation to get full cv_results format
+                cv_results = evaluator.cross_validate_model(
+                model=cv_model,
+                X=X,
+                y=y,
+                groups=groups
+                )   
+
+            except Exception as e:
+                logger.error(f"Optimization failed: {e}. Running standard cross-validation.")
                 cv_results = evaluator.cross_validate_model(
                     model=cv_model,
                     X=X,
                     y=y,
                     groups=groups
-                )
-            else:
-            # If grid is defined, perform optimization    
-                try:    
-                # Perform hyperparameter optimization
-                    best_model, best_params, best_score = evaluator.hyperparameter_optimization_cv(
-                        model=cv_model,
-                        param_grid=param_grid,
-                        X=X,
-                        y=y,
-                        groups=groups
-                    )
-                    cv_results = {"rmse_mean": best_score, "rmse_std": 0.0, "best_params": best_params}
-                    # Add MLflow hyperparameter optimization logging (Workshop 4)
-                    if args.mlflow:
-                        import mlflow
-                        mlflow.log_params({f"optimized_{k}": v for k, v in best_params.items()})
-                    # Use optimized model for final evaluation
-                    cv_model = best_model
-                    # Quick evaluation to get full cv_results format
-                except Exception as e:
-                    logger.error(f"Optimization failed: {e}. Running standard cross-validation.")
-                    cv_results = evaluator.cross_validate_model(
-                        model=cv_model,
-                        X=X,
-                        y=y,
-                        groups=groups
-                    )
+                ) 
+
         # Extract results for compatibility
         mean_rmse = cv_results.get('rmse_mean',np.nan)
         std_rmse = cv_results.get('rmse_std',np.nan)
@@ -179,40 +208,74 @@ def run_pipeline(args):
         std_r2 = cv_results.get('r2_std',np.nan)
 
         # TODO Add MLflow model and results logging (Workshop 4)
+        if args.mlflow and mlflow.active_run():
             # Log cross-validation results
-            
+            mlflow.log_metrics({
+                "cv_rmse_mean": mean_rmse,
+                "cv_rmse_std": std_rmse,
+                "cv_r2_mean": mean_r2,
+                "cv_r2_std": std_r2
+            })            
             # Log the trained model (for Model column)
                     # Step 1: Prepare clean data for MLflow (avoid warnings)
                     # Remove rows with missing values and convert to float64
+            clean_X = X.dropna().astype("float64")
+            clean_y = y.loc[clean_X.index].astype("float64")
 
                     # Step 2: Create MLflow model signature using clean data
                     # The signature describes input/output format for the model
+            signature = infer_signature(clean_X, clean_y)
 
                     # Step 3: Create descriptive model name (appears in Model column)
-
+            model_name = f"air_quality_{args.model}_model"
                     # Step 4: Prepare input example for MLflow documentation
                     # This shows users what kind of data the model expects
-                    
-                    # Log model to MLflow
-                    
+            input_example = clean_X.iloc[:5]            
+                        # Log model to MLflow
+            mlflow.sklearn.log_model(
+            sk_model=cv_model,
+            artifact_path="model",
+            signature=signature,
+            input_example=input_example
+            )        
                     # Register model in MLflow Model Registry
+            mlflow.register_model(
+            model_uri="runs:/{}/model".format(mlflow.active_run().info.run_id),
+            name=model_name
+            )
                             
                 
 
         # TODO Step 5: Save Model (Workshop 4)
-            
+        if args.mlflow and mlflow.active_run():    
             # Retrain final model on all training data (best practice)
-            
+            final_model = trainer.create_model(args.model)
+            final_model.fit(X, y)
             # Log the final model to MLflow
                 # Prepare clean data for MLflow model signature
+            clean_X_final = X.dropna().astype("float64")
+            clean_y_final = y.loc[clean_X_final.index].astype("float64")
                 
+            final_signature = infer_signature(clean_X_final, clean_y_final)
                 # Create model name for MLflow
+
+            final_model_name = f"air_quality_{args.model}_final"
                 
                 # Log final model to MLflow
                 
+            mlflow.sklearn.log_model(
+            sk_model=final_model,
+            artifact_path="final_model",
+            signature=final_signature,
+            input_example=clean_X_final.iloc[:5]
+            )
                 # Register model in MLflow Model Registry
                 
-                
+            mlflow.register_model(
+            model_uri="runs:/{}/final_model".format(mlflow.active_run().info.run_id),
+            name=final_model_name
+            )
+                    
                 
 
         # Prepare results for summary
@@ -249,6 +312,21 @@ def run_pipeline(args):
         logger.results_summary(summary)
 
         # TODO Add MLflow final results logging (Workshop 4)
+        if args.mlflow and mlflow.active_run():
+            mlflow.log_metrics({
+                "final_rmse": mean_rmse,
+                "final_r2": mean_r2,
+                "pipeline_execution_seconds": end_time - start_time
+            })
+
+            mlflow.log_params({
+                "final_n_features": len(selected_features),
+                "final_selection_method": args.method,
+                "final_model_type": args.model,
+                "optimization_enabled": args.optimize
+            })
+
+
 
 
         logger.pipeline_complete(end_time - start_time)
@@ -261,7 +339,8 @@ def run_pipeline(args):
         }
     # TODO End MLflow run (Workshop 4)
     finally:
-        pass
+        if args.mlflow and mlflow.active_run():
+            mlflow.end_run()
 
 def parse_arguments():
     """Parse command line arguments."""
