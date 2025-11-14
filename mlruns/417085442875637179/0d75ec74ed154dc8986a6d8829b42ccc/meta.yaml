@@ -1,0 +1,14 @@
+artifact_uri: file:///C:/Users/Nada/Documents/IMT/A2/TOOLKIT/air_quality_analysis/mlruns/417085442875637179/0d75ec74ed154dc8986a6d8829b42ccc/artifacts
+end_time: 1763078406705
+entry_point_name: ''
+experiment_id: '417085442875637179'
+lifecycle_stage: active
+run_id: 0d75ec74ed154dc8986a6d8829b42ccc
+run_name: linear_features15_noopt
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1763078354014
+status: 3
+tags: []
+user_id: Nada
