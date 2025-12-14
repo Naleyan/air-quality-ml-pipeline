@@ -141,13 +141,17 @@ air_quality_analysis/
 
 ```bash
 # Extract the project files
+git clone https://gitlab.com/Naleyan/air_quality_analysis.git
 cd air_quality_analysis
 
 # Install dependencies and package with uv
-uv sync --extra dev
+uv venv
+source .venv/bin/activate
+uv python pin 3.12
+uv sync
 
 # Verify installation
-uv run python scripts/run_tests.py --quick
+uv run python scripts/run_pipeline.py 
 ```
 
 ## Usage
