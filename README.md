@@ -111,8 +111,8 @@ Several atmospheric variables show high levels of missingness. In addition, the 
 # Project Structure
 
 ```text
-air_quality/
-├── data/                          # Training and test datasets
+air_quality_analysis/
+├── data/                          
 ├── src/
 │   ├── pipeline/
 │   │   ├── data_processor.py
@@ -132,7 +132,7 @@ air_quality/
 │   ├── test_feature_engineer.py
 │   ├── test_evaluator.py
 │   └── test_model_trainer.py
-├── mlruns/                        # MLflow tracking directory
+├── mlruns/                        
 ├── README.md
 └── pyproject.toml / uv.lock
 ```
@@ -207,9 +207,83 @@ A typical deployment workflow would involve:
 
 By structuring model storage and deployment in this way, the registry supports safe updates in operational environments where prediction errors can have direct public health implications. It also allows teams to compare multiple model versions side by side before committing to deployment decisions.
 
-====================
-TO COMPLETE
-====================
+
+# Experiment Results and Interpretation (MLflow)
+## Screenshots 
+![MLflow dashboard](/images/1.jpg)
+![MLflow dashboard](/images/2.jpg)
+![MLflow dashboard](/images/3.jpg)
+![MLflow dashboard](/images/4.jpg)
+
+## Overview of Experiment Outcomes
+The MLflow experiments provide a comprehensive view of how different modeling choices affect PM2.5 prediction performance. Across all runs, two main factors dominate performance differences: the use of non-linear models and the combination of feature selection with hyperparameter optimization. Linear models consistently fail to capture the complexity of air pollution dynamics, whereas gradient-boosting approaches demonstrate clear advantages.
+
+Performance variability across folds remains moderate, indicating that the models generalize reasonably well across cities despite heterogeneous emission profiles and atmospheric conditions.
+
+
+## Comparative Performance Across Models
+
+A global comparison of all evaluated configurations highlights clear performance tiers.
+
+| Model | n_features | Selection | Optimized | CV_RMSE | CV_R2 | CV_MAE |
+|-------|---------|---------|---------|---------|---------|---------|
+| Linear | 15 | SelectKBest | No | 5.75 | -1.68 | 15.08 |
+| Linear | 10 | SelectKBest | No | 5.53 | -0.82 | 14.62 |
+| Xgboost | 15 | SelectKBest | No | 5.16 | -0.03 | 16.83 |
+| Xgboost | 15 | SelectKBest | Yes | 5.14 | 0.03 | 15.52 |
+| Xgboost | 15 | RFE | Yes | 5.04 | 0.12 | 14.07 |
+| Lightgbm | 15 | SelectKBest | No | 5.17 | -0.01 | 14.94 |
+| Lightgbm | 15 | SelectKBest | Yes | 5.09 | 0.07 | 14.03 |
+| Lightgbm | 15 | RFE | Yes | 5.04 | 0.11 | 14.01 |
+
+The best results are achieved by **LightGBM** and XGBoost combined with **RFE and hyperparameter optimization**, reaching cross-validated RMSE values close to **5 µg/m³ and positive R² scores**.
+
+## Validation Strategy and Robustness
+All reported results rely on a city-level GroupKFold **cross-validation** with four splits. Each evaluation round excludes one entire city from training, forcing the model to operate in a genuinely unseen environment. This conservative setup avoids spatial leakage and yields performance estimates that are representative of real deployment scenarios, particularly for cities lacking historical monitoring data.
+
+## Understanding Model Behavior
+### Role of Feature Selection
+Feature selection plays a decisive role in model effectiveness. While SelectKBest identifies variables with strong individual correlations, it often retains redundant features and fails to capture interaction effects. In contrast, RFE consistently produces smaller and more informative feature sets, leading to lower prediction errors and more stable cross-city performance.
+### Dominant Predictive Signals
+Across models, several feature groups repeatedly emerge as influential:
+
+- temporal indicators capturing seasonal and diurnal pollution cycles;
+- location-based features encoding city-level baseline differences;
+- atmospheric variables related to gaseous pollutants and cloud or ozone conditions.
+
+This convergence across runs suggests that the models learn physically meaningful patterns rather than dataset-specific artifacts.
+
+## Performance in a Public Health Context
+When interpreted against WHO air quality guidelines, model performance reveals both strengths and limitations. Cross-validated RMSE values remain close to the annual PM2.5 guideline of 5 µg/m³, indicating that absolute concentration estimates carry non-negligible uncertainty. However, this level of accuracy is sufficient for:
+
+- identifying relative pollution increases;
+- detecting periods of elevated health risk;
+- supporting early-warning and prioritization mechanisms.
+
+The models are therefore more appropriate for risk-oriented decision support than for regulatory-grade measurement replacement.
+
+## Spatial and Temporal Insights
+The evaluation confirms pronounced spatial heterogeneity across cities, with baseline pollution levels varying substantially. Temporal features allow models to exploit recurring patterns such as seasonal trends, weekday–weekend differences, and daily emission cycles. These dynamics are especially well captured by tree-based models, contributing to their superior performance.
+
+## Practical Recommendations
+### Recommended Model Configuration
+For operational use, **LightGBM with RFE and hyperparameter optimization** offers the best balance between predictive performance, stability, and computational efficiency.
+
+**Intended Applications**
+- early warning systems for elevated PM2.5 concentrations;
+- identification of high-risk locations and time windows;
+- comparative monitoring across cities with limited ground sensors.
+
+**Communicated Limitations**
+- prediction uncertainty remains close to health guideline thresholds;
+- outputs should not be interpreted as regulatory measurements;
+- model performance depends on satellite data quality and coverage.
+
+**Future Directions**
+- incorporation of longer historical time series and additional meteorological variables;
+- exploration of ensemble strategies combining multiple boosting models;
+- adaptation of the framework to new cities through transfer learning;
+- tighter integration with public health alerting workflows.
 
 # Methodology
 ## Data Structuring and Validation
@@ -228,7 +302,7 @@ Finally, a configurable feature selection step is applied to reduce dimensionali
 ## Modeling and Evaluation
 The learning stage relies on a small set of complementary models:
 
-- linear regression is used as a simple and interpretable baseline;
+- Linear regression is used as a simple and interpretable baseline;
 - XGBoost and LightGBM are employed to capture non-linear spatio-temporal relationships.
 
 All models are trained on the same selected feature set to ensure fair comparison. Performance is assessed using city-level cross-validation, where each fold withholds one entire city. RMSE, MAE, and R² are computed per fold and summarized using mean and standard deviation.
