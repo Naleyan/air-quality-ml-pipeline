@@ -1,0 +1,14 @@
+artifact_uri: file:///mnt/c/Users/pc/Documents/IMT/DASCI/Toolkit/air_quality_analysis/mlruns/0/5856107a24f54e319f153dc6e561841d/artifacts
+end_time: null
+entry_point_name: ''
+experiment_id: '0'
+lifecycle_stage: active
+run_id: 5856107a24f54e319f153dc6e561841d
+run_name: honorable-smelt-192
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1765081582306
+status: 1
+tags: []
+user_id: pc

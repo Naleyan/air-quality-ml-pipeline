@@ -1,0 +1,14 @@
+artifact_uri: file:///C:/Users/Nada/Documents/IMT/A2/TOOLKIT/air_quality_analysis/mlruns/417085442875637179/86da12d66ec846ed943b7769b2fc8ee8/artifacts
+end_time: 1765075872129
+entry_point_name: ''
+experiment_id: '417085442875637179'
+lifecycle_stage: active
+run_id: 86da12d66ec846ed943b7769b2fc8ee8
+run_name: adorable-carp-891
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1765075703349
+status: 3
+tags: []
+user_id: pc

@@ -98,7 +98,7 @@ RANDOM_STATE = 42
 
 # TODO Add MLflow tracking configuration (Workshop 4)
 MLFLOW_EXPERIMENT_NAME = "air_quality_ml"
-MLFLOW_TRACKING_URI = "./mlruns"
+MLFLOW_TRACKING_URI = "~/mlruns"
 # TODO_END
 
 # =============================================================================

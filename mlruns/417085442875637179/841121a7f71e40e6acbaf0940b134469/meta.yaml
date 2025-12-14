@@ -1,0 +1,14 @@
+artifact_uri: file:///C:/Users/Nada/Documents/IMT/A2/TOOLKIT/air_quality_analysis/mlruns/417085442875637179/841121a7f71e40e6acbaf0940b134469/artifacts
+end_time: 1765678418747
+entry_point_name: ''
+experiment_id: '417085442875637179'
+lifecycle_stage: active
+run_id: 841121a7f71e40e6acbaf0940b134469
+run_name: shivering-sow-437
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1765678311603
+status: 3
+tags: []
+user_id: pc

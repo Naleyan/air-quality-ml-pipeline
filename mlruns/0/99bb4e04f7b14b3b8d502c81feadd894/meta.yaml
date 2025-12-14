@@ -1,0 +1,14 @@
+artifact_uri: file:///mnt/c/Users/pc/Documents/IMT/DASCI/Toolkit/air_quality_analysis/mlruns/0/99bb4e04f7b14b3b8d502c81feadd894/artifacts
+end_time: 1765123533973
+entry_point_name: ''
+experiment_id: '0'
+lifecycle_stage: active
+run_id: 99bb4e04f7b14b3b8d502c81feadd894
+run_name: salty-fly-294
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1765085231841
+status: 3
+tags: []
+user_id: pc

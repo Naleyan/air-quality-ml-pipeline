@@ -1,0 +1,14 @@
+artifact_uri: file:///C:/Users/Nada/Documents/IMT/A2/TOOLKIT/air_quality_analysis/mlruns/417085442875637179/699ea4cc9c674bf4a611447204f2f325/artifacts
+end_time: 1765521755328
+entry_point_name: ''
+experiment_id: '417085442875637179'
+lifecycle_stage: active
+run_id: 699ea4cc9c674bf4a611447204f2f325
+run_name: abrasive-quail-37
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1765521577527
+status: 3
+tags: []
+user_id: pc

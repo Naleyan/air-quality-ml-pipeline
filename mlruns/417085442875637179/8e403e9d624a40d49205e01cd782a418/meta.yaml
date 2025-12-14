@@ -1,0 +1,14 @@
+artifact_uri: file:///C:/Users/Nada/Documents/IMT/A2/TOOLKIT/air_quality_analysis/mlruns/417085442875637179/8e403e9d624a40d49205e01cd782a418/artifacts
+end_time: 1764929372467
+entry_point_name: ''
+experiment_id: '417085442875637179'
+lifecycle_stage: active
+run_id: 8e403e9d624a40d49205e01cd782a418
+run_name: charming-vole-36
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1764925298749
+status: 3
+tags: []
+user_id: pc

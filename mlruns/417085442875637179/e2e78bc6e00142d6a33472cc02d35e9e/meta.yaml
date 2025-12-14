@@ -1,0 +1,14 @@
+artifact_uri: file:///C:/Users/Nada/Documents/IMT/A2/TOOLKIT/air_quality_analysis/mlruns/417085442875637179/e2e78bc6e00142d6a33472cc02d35e9e/artifacts
+end_time: null
+entry_point_name: ''
+experiment_id: '417085442875637179'
+lifecycle_stage: active
+run_id: e2e78bc6e00142d6a33472cc02d35e9e
+run_name: placid-hog-787
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1765683693374
+status: 1
+tags: []
+user_id: pc

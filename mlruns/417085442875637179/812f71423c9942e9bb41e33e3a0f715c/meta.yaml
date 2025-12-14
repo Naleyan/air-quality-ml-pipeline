@@ -1,0 +1,14 @@
+artifact_uri: file:///C:/Users/Nada/Documents/IMT/A2/TOOLKIT/air_quality_analysis/mlruns/417085442875637179/812f71423c9942e9bb41e33e3a0f715c/artifacts
+end_time: 1765531315001
+entry_point_name: ''
+experiment_id: '417085442875637179'
+lifecycle_stage: active
+run_id: 812f71423c9942e9bb41e33e3a0f715c
+run_name: bedecked-steed-962
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1765531169963
+status: 3
+tags: []
+user_id: pc
