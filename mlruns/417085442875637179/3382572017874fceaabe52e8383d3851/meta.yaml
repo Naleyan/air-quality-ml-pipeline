@@ -1,0 +1,14 @@
+artifact_uri: file:///C:/Users/Nada/Documents/IMT/A2/TOOLKIT/air_quality_analysis/mlruns/417085442875637179/3382572017874fceaabe52e8383d3851/artifacts
+end_time: 1765739231438
+entry_point_name: ''
+experiment_id: '417085442875637179'
+lifecycle_stage: active
+run_id: 3382572017874fceaabe52e8383d3851
+run_name: upset-fly-650
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1765739219321
+status: 3
+tags: []
+user_id: Nada

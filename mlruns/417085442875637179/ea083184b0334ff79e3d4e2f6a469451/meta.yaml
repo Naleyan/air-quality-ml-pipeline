@@ -1,0 +1,14 @@
+artifact_uri: file:///C:/Users/Nada/Documents/IMT/A2/TOOLKIT/air_quality_analysis/mlruns/417085442875637179/ea083184b0334ff79e3d4e2f6a469451/artifacts
+end_time: 1765742432817
+entry_point_name: ''
+experiment_id: '417085442875637179'
+lifecycle_stage: active
+run_id: ea083184b0334ff79e3d4e2f6a469451
+run_name: skittish-toad-280
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1765742416430
+status: 3
+tags: []
+user_id: Nada

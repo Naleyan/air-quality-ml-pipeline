@@ -1,0 +1,14 @@
+artifact_uri: file:///C:/Users/Nada/Documents/IMT/A2/TOOLKIT/air_quality_analysis/mlruns/417085442875637179/22001bb14ab14bcdb7c1929b36ad3b10/artifacts
+end_time: 1765534078843
+entry_point_name: ''
+experiment_id: '417085442875637179'
+lifecycle_stage: active
+run_id: 22001bb14ab14bcdb7c1929b36ad3b10
+run_name: wise-cow-599
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1765533918827
+status: 3
+tags: []
+user_id: Nada

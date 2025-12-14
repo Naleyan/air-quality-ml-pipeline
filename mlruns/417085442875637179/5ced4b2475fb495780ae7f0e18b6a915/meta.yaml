@@ -1,0 +1,14 @@
+artifact_uri: file:///C:/Users/Nada/Documents/IMT/A2/TOOLKIT/air_quality_analysis/mlruns/417085442875637179/5ced4b2475fb495780ae7f0e18b6a915/artifacts
+end_time: 1765742058652
+entry_point_name: ''
+experiment_id: '417085442875637179'
+lifecycle_stage: active
+run_id: 5ced4b2475fb495780ae7f0e18b6a915
+run_name: abrasive-crab-43
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1765742008182
+status: 3
+tags: []
+user_id: Nada

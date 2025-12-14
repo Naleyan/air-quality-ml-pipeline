@@ -1,0 +1,14 @@
+artifact_uri: file:///C:/Users/Nada/Documents/IMT/A2/TOOLKIT/air_quality_analysis/mlruns/417085442875637179/c6967b7773f84b959be7162d93c95c0b/artifacts
+end_time: 1765742309288
+entry_point_name: ''
+experiment_id: '417085442875637179'
+lifecycle_stage: active
+run_id: c6967b7773f84b959be7162d93c95c0b
+run_name: abrasive-dolphin-832
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1765742258090
+status: 3
+tags: []
+user_id: Nada

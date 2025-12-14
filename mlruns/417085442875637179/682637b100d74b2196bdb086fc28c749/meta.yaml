@@ -1,0 +1,14 @@
+artifact_uri: file:///C:/Users/Nada/Documents/IMT/A2/TOOLKIT/air_quality_analysis/mlruns/417085442875637179/682637b100d74b2196bdb086fc28c749/artifacts
+end_time: 1765739129352
+entry_point_name: ''
+experiment_id: '417085442875637179'
+lifecycle_stage: active
+run_id: 682637b100d74b2196bdb086fc28c749
+run_name: auspicious-smelt-999
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1765739115743
+status: 3
+tags: []
+user_id: Nada

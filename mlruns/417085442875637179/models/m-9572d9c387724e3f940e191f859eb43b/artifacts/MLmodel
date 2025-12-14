@@ -1,0 +1,47 @@
+artifact_path: file:///C:/Users/Nada/Documents/IMT/A2/TOOLKIT/air_quality_analysis/mlruns/417085442875637179/models/m-9572d9c387724e3f940e191f859eb43b/artifacts
+flavors:
+  python_function:
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.sklearn
+    model_path: model.pkl
+    predict_fn: predict
+    python_version: 3.11.13
+  sklearn:
+    code: null
+    pickled_model: model.pkl
+    serialization_format: cloudpickle
+    sklearn_version: 1.7.2
+is_signature_from_type_hint: false
+mlflow_version: 3.2.0
+model_id: m-9572d9c387724e3f940e191f859eb43b
+model_size_bytes: 6113
+model_uuid: m-9572d9c387724e3f940e191f859eb43b
+prompts: null
+run_id: 2e41e964e70340c39a45c624cdbc6f83
+saved_input_example_info:
+  artifact_path: input_example.json
+  pandas_orient: split
+  serving_input_path: serving_input_example.json
+  type: dataframe
+signature:
+  inputs: '[{"type": "double", "name": "sulphurdioxide_solar_azimuth_angle", "required":
+    true}, {"type": "double", "name": "carbonmonoxide_co_column_number_density", "required":
+    true}, {"type": "double", "name": "carbonmonoxide_sensor_altitude", "required":
+    true}, {"type": "double", "name": "carbonmonoxide_solar_azimuth_angle", "required":
+    true}, {"type": "double", "name": "nitrogendioxide_no2_column_number_density",
+    "required": true}, {"type": "double", "name": "nitrogendioxide_tropospheric_no2_column_number_density",
+    "required": true}, {"type": "double", "name": "nitrogendioxide_no2_slant_column_number_density",
+    "required": true}, {"type": "double", "name": "nitrogendioxide_solar_azimuth_angle",
+    "required": true}, {"type": "double", "name": "formaldehyde_solar_azimuth_angle",
+    "required": true}, {"type": "double", "name": "uvaerosolindex_solar_azimuth_angle",
+    "required": true}, {"type": "double", "name": "ozone_solar_azimuth_angle", "required":
+    true}, {"type": "double", "name": "cloud_surface_albedo", "required": true}, {"type":
+    "double", "name": "cloud_solar_azimuth_angle", "required": true}, {"type": "double",
+    "name": "year", "required": true}, {"type": "double", "name": "location", "required":
+    true}]'
+  outputs: '[{"type": "double", "name": "pm2_5", "required": true}]'
+  params: null
+type_hint_from_example: false
+utc_time_created: '2025-12-14 19:06:06.491035'

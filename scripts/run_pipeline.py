@@ -149,57 +149,57 @@ def run_pipeline(args):
                 )
         else:
             with logger.timer("Hyperparameter optimization with cross-validation"):
-                pass
+                #pass
 
         # TODO Add hyperparameter optimization logic (Workshop 3)
 
             # Get parameter grid for the model
-        param_grid = DEFAULT_PARAM_GRIDS.get(args.model, {})
-            # If no grid is defined, use default parameters
-        if not param_grid:
-            logger.warning(f"No parameter grid defined for model {args.model}. Running standard cross-validation.")
-            cv_results = evaluator.cross_validate_model(
-                model=cv_model,
-                X=X,
-                y=y,
-                groups=groups
-            )
+                param_grid = DEFAULT_PARAM_GRIDS.get(args.model, {})
+                    # If no grid is defined, use default parameters
+                if not param_grid:
+                    logger.warning(f"No parameter grid defined for model {args.model}. Running standard cross-validation.")
+                    cv_results = evaluator.cross_validate_model(
+                        model=cv_model,
+                        X=X,
+                        y=y,
+                        groups=groups
+                    )
 
-        else:
-                # If grid is defined, perform optimization        
-                # Perform hyperparameter optimization
-            try:
-                best_model, best_params, best_score = evaluator.hyperparameter_optimization_cv(
-                    model=cv_model,
-                    param_grid=param_grid,
-                    X=X,
-                    y=y,
-                    groups=groups
-                )
+                else:
+                        # If grid is defined, perform optimization        
+                        # Perform hyperparameter optimization
+                    try:
+                        best_model, best_params, best_score = evaluator.hyperparameter_optimization_cv(
+                            model=cv_model,
+                            param_grid=param_grid,
+                            X=X,
+                            y=y,
+                            groups=groups
+                        )
 
-                    # Add MLflow hyperparameter optimization logging (Workshop 4)
-                if args.mlflow:
-                    mlflow.log_params({f"optimized_{k}": v for k, v in best_params.items()})
-                    mlflow.log_metric("best_cv_rmse", best_score)    
+                            # Add MLflow hyperparameter optimization logging (Workshop 4)
+                        if args.mlflow:
+                            mlflow.log_params({f"optimized_{k}": v for k, v in best_params.items()})
+                            mlflow.log_metric("best_cv_rmse", best_score)    
 
-                    # Use optimized model for final evaluation
-                cv_model = best_model
-                    # Quick evaluation to get full cv_results format
-                cv_results = evaluator.cross_validate_model(
-                model=cv_model,
-                X=X,
-                y=y,
-                groups=groups
-                )   
+                            # Use optimized model for final evaluation
+                        cv_model = best_model
+                            # Quick evaluation to get full cv_results format
+                        cv_results = evaluator.cross_validate_model(
+                        model=cv_model,
+                        X=X,
+                        y=y,
+                        groups=groups
+                        )   
 
-            except Exception as e:
-                logger.error(f"Optimization failed: {e}. Running standard cross-validation.")
-                cv_results = evaluator.cross_validate_model(
-                    model=cv_model,
-                    X=X,
-                    y=y,
-                    groups=groups
-                ) 
+                    except Exception as e:
+                        logger.error(f"Optimization failed: {e}. Running standard cross-validation.")
+                        cv_results = evaluator.cross_validate_model(
+                            model=cv_model,
+                            X=X,
+                            y=y,
+                            groups=groups
+                        ) 
 
         # Extract results for compatibility
         mean_rmse = cv_results.get('rmse_mean',np.nan)
@@ -230,7 +230,11 @@ def run_pipeline(args):
             model_name = f"air_quality_{args.model}_model"
                     # Step 4: Prepare input example for MLflow documentation
                     # This shows users what kind of data the model expects
-            input_example = clean_X.iloc[:5]            
+            input_example = clean_X.iloc[:5]  
+
+            if args.model == "lightgbm":
+                os.environ["MLFLOW_LIGHTGBM_FLAVOR_DISABLED"] = "true"
+
                         # Log model to MLflow
             mlflow.sklearn.log_model(
             sk_model=cv_model,
@@ -262,7 +266,10 @@ def run_pipeline(args):
             final_model_name = f"air_quality_{args.model}_final"
                 
                 # Log final model to MLflow
-                
+
+            if args.model == "lightgbm":
+                os.environ["MLFLOW_LIGHTGBM_FLAVOR_DISABLED"] = "true"    
+            
             mlflow.sklearn.log_model(
             sk_model=final_model,
             artifact_path="final_model",

@@ -1,0 +1,14 @@
+artifact_uri: file:///C:/Users/Nada/Documents/IMT/A2/TOOLKIT/air_quality_analysis/mlruns/417085442875637179/7ca4ad21cebf465f818bd78a0e2de752/artifacts
+end_time: 1765033633111
+entry_point_name: ''
+experiment_id: '417085442875637179'
+lifecycle_stage: active
+run_id: 7ca4ad21cebf465f818bd78a0e2de752
+run_name: shivering-foal-872
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1765024429234
+status: 3
+tags: []
+user_id: nada

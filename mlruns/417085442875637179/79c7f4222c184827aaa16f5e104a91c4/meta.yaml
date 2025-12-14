@@ -1,0 +1,14 @@
+artifact_uri: file:///C:/Users/Nada/Documents/IMT/A2/TOOLKIT/air_quality_analysis/mlruns/417085442875637179/79c7f4222c184827aaa16f5e104a91c4/artifacts
+end_time: 1765738965483
+entry_point_name: ''
+experiment_id: '417085442875637179'
+lifecycle_stage: active
+run_id: 79c7f4222c184827aaa16f5e104a91c4
+run_name: caring-fish-10
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1765738950298
+status: 3
+tags: []
+user_id: Nada

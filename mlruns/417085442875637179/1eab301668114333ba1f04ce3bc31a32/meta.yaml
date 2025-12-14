@@ -1,0 +1,14 @@
+artifact_uri: file:///C:/Users/Nada/Documents/IMT/A2/TOOLKIT/air_quality_analysis/mlruns/417085442875637179/1eab301668114333ba1f04ce3bc31a32/artifacts
+end_time: 1765534854114
+entry_point_name: ''
+experiment_id: '417085442875637179'
+lifecycle_stage: active
+run_id: 1eab301668114333ba1f04ce3bc31a32
+run_name: clean-ant-619
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1765534774420
+status: 3
+tags: []
+user_id: Nada

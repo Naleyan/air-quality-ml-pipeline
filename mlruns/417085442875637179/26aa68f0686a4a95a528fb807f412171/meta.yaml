@@ -1,0 +1,14 @@
+artifact_uri: file:///C:/Users/Nada/Documents/IMT/A2/TOOLKIT/air_quality_analysis/mlruns/417085442875637179/26aa68f0686a4a95a528fb807f412171/artifacts
+end_time: 1765024136486
+entry_point_name: ''
+experiment_id: '417085442875637179'
+lifecycle_stage: active
+run_id: 26aa68f0686a4a95a528fb807f412171
+run_name: gentle-ant-99
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1765020553259
+status: 3
+tags: []
+user_id: nada

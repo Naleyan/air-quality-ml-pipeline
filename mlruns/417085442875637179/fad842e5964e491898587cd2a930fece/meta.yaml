@@ -1,0 +1,14 @@
+artifact_uri: file:///C:/Users/Nada/Documents/IMT/A2/TOOLKIT/air_quality_analysis/mlruns/417085442875637179/fad842e5964e491898587cd2a930fece/artifacts
+end_time: 1764960457079
+entry_point_name: ''
+experiment_id: '417085442875637179'
+lifecycle_stage: active
+run_id: fad842e5964e491898587cd2a930fece
+run_name: blushing-fish-525
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1764959489356
+status: 3
+tags: []
+user_id: nada

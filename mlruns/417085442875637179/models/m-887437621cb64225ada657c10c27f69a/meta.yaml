@@ -1,0 +1,10 @@
+artifact_location: file:///C:/Users/Nada/Documents/IMT/A2/TOOLKIT/air_quality_analysis/mlruns/417085442875637179/models/m-887437621cb64225ada657c10c27f69a/artifacts
+creation_timestamp: 1765534984283
+experiment_id: '417085442875637179'
+last_updated_timestamp: 1765534989846
+model_id: m-887437621cb64225ada657c10c27f69a
+model_type: null
+name: model
+source_run_id: f1fe3022a42646c1974814ff8c6637c1
+status: 2
+status_message: null
